@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astral Enterprises — Industrialise space, maximise profit</title>
+<meta name="description" content="Astral Enterprises is a factory automation and corporate management game by Cosmic Fin Studios. Solve spatial factory puzzles, master supply chains and build colossal megaprojects. Wishlist on Steam.">
+<meta property="og:title" content="Astral Enterprises">
+<meta property="og:description" content="Industrialise space, maximise profit. Factory automation meets ruthless corporate management. Coming 2027 — wishlist on Steam.">
+<meta property="og:image" content="https://www.cosmicfinstudios.com/images/capsule.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070d18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -12 40 47'%3E%3Cpath d='M0 0 20-11.5 40 0 20 11.5Z' fill='%23fff'/%3E%3Cpath d='M0 0 20 11.5V34.5L0 23Z' fill='%23d4d9e1'/%3E%3Cpath d='M20 11.5 40 0V23L20 34.5Z' fill='%23f2c230'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070d18;
+    --bg-2: #0b1424;
+    --panel: #0e1a2d;
+    --line: rgba(56, 214, 235, 0.14);
+    --line-strong: rgba(56, 214, 235, 0.45);
+    --cyan: #38d6eb;
+    --gold: #f2c230;
+    --gold-hover: #ffd54a;
+    --text: #e8eef6;
+    --muted: #9fb0c6;
+    --display: "Saira", "Segoe UI", system-ui, sans-serif;
+    --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+    --max: 1160px;
+    --chamfer: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 17px/1.65 var(--body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { width: min(var(--max), 100% - 32px); margin-inline: auto; }
+
+  /* Blueprint grid used across sections */
+  .grid-bg {
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .label {
+    font: 500 12px/1 var(--mono);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 24px;
+    font: 600 15px/1 var(--display);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none;
+    clip-path: var(--chamfer);
+    transition: background-color .15s, color .15s, transform .15s;
+  }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn-primary { background: var(--gold); color: #10141c; }
+  .btn-primary:hover { background: var(--gold-hover); transform: translateY(-1px); }
+  .btn-outline {
+    color: var(--text);
+    background: rgba(11, 20, 36, 0.7);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+  .btn-outline:hover { color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan); }
+  .btn-ghost { color: var(--text); padding-inline: 8px; clip-path: none; }
+  .btn-ghost:hover { color: var(--cyan); }
+  .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    transition: background-color .2s, border-color .2s;
+    border-bottom: 1px solid transparent;
+  }
+  .nav.scrolled { background: rgba(7, 13, 24, 0.86); backdrop-filter: blur(10px); border-color: var(--line); }
+  .nav .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
+  .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
+  .nav-brand svg { width: 22px; height: auto; }
+  .nav-brand span { font: 600 15px/1 var(--display); letter-spacing: 0.14em; text-transform: uppercase; }
+  .nav-brand b { color: var(--gold); font-weight: 600; }
+  .nav-links { display: flex; gap: 26px; }
+  .nav-links a { font: 500 13px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+  .nav-links a:hover { color: var(--text); }
+  .nav .btn { padding: 11px 18px; font-size: 13px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; min-height: 100vh; min-height: 100svh;
+    display: grid; align-items: center;
+    padding: 120px 0 80px;
+    isolation: isolate;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -2;
+    background: url("images/hero-bg.jpg") center 40% / cover no-repeat;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(7,13,24,.94) 0%, rgba(7,13,24,.78) 45%, rgba(7,13,24,.35) 100%),
+      linear-gradient(180deg, rgba(7,13,24,.2) 60%, var(--bg) 100%);
+  }
+  .hero-inner { max-width: 640px; }
+  .logo { display: flex; align-items: center; gap: 22px; margin: 22px 0 26px; }
+  .logo h1 { margin: 0; line-height: 1; text-transform: uppercase; }
+  .logo .w1 {
+    display: block; color: var(--gold);
+    font: 500 clamp(30px, 5.4vw, 52px)/1 var(--display);
+    letter-spacing: 0.32em; margin-bottom: 6px;
+  }
+  .logo .w2 {
+    display: block;
+    font: 700 clamp(30px, 5.8vw, 60px)/1 var(--display);
+    letter-spacing: 0.02em;
+  }
+  .logo svg { width: clamp(56px, 8vw, 84px); height: auto; flex: none; }
+  .tagline {
+    font: 600 clamp(20px, 2.4vw, 26px)/1.3 var(--display);
+    letter-spacing: 0.02em; margin: 0 0 14px;
+  }
+  .lead { color: #c9d5e4; margin: 0 0 32px; max-width: 56ch; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .meta {
+    display: flex; flex-wrap: wrap; gap: 8px 22px;
+    margin: 40px 0 0; padding: 18px 0 0; list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  .meta li { font: 400 13px/1.4 var(--mono); color: var(--muted); }
+  .meta li b { color: var(--text); font-weight: 500; }
+
+  /* ---------- Sections ---------- */
+  section { padding: clamp(72px, 10vw, 128px) 0; }
+  .section-head { margin-bottom: 40px; }
+  .section-head h2 {
+    margin: 12px 0 0;
+    font: 700 clamp(30px, 4.2vw, 46px)/1.1 var(--display);
+    letter-spacing: 0.01em;
+  }
+
+  /* Bracketed frame for media */
+  .frame { position: relative; padding: 10px; }
+  .frame::before, .frame::after {
+    content: ""; position: absolute; width: 28px; height: 28px; pointer-events: none;
+    border: 2px solid var(--cyan);
+  }
+  .frame::before { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+  .frame::after { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+
+  /* ---------- Trailer ---------- */
+  #trailer { padding-top: 32px; }
+  .video {
+    position: relative; aspect-ratio: 16 / 9; width: 100%;
+    background: #000; border: 0; padding: 0; cursor: pointer; overflow: hidden;
+    display: block;
+  }
+  .video img { width: 100%; height: 100%; object-fit: cover; opacity: .72; transition: opacity .2s, transform .4s; }
+  .video:hover img { opacity: .9; transform: scale(1.02); }
+  .video .play {
+    position: absolute; inset: 0; margin: auto;
+    width: 92px; height: 92px; display: grid; place-items: center;
+    background: var(--gold); color: #10141c;
+    clip-path: var(--chamfer);
+    transition: transform .2s;
+  }
+  .video:hover .play { transform: scale(1.06); }
+  .video .play svg { width: 34px; height: 34px; margin-left: 5px; }
+  .video .caption {
+    position: absolute; left: 20px; bottom: 18px;
+    font: 500 13px/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: #fff;
+  }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  /* ---------- Memo ---------- */
+  .memo-section { background-color: var(--bg-2); border-block: 1px solid var(--line); }
+  .memo {
+    max-width: 820px; margin-inline: auto;
+    background: var(--panel);
+    border: 1px solid var(--line-strong);
+    clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
+  }
+  .memo-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    padding: 16px 28px; border-bottom: 1px solid var(--line);
+    background: rgba(56, 214, 235, 0.06);
+  }
+  .stamp {
+    font: 600 12px/1 var(--mono); letter-spacing: .2em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid var(--gold); padding: 6px 10px;
+  }
+  .memo-fields { margin: 0; padding: 22px 28px 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; }
+  .memo-fields dt { font: 400 13px/1.6 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+  .memo-fields dd { margin: 0; font: 400 15px/1.6 var(--mono); }
+  .memo-body { padding: 22px 28px 32px; }
+  .memo-body p { margin: 0 0 16px; font-size: 18px; }
+  .memo-body p:last-child { margin: 0; }
+  .memo-body strong { color: var(--gold); font-weight: 500; }
+
+  /* ---------- Features ---------- */
+  .features { display: grid; gap: clamp(64px, 9vw, 112px); }
+  .feature {
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center;
+  }
+  .feature:nth-child(even) .frame { order: 2; }
+  .feature .frame img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+  .feature h3 {
+    margin: 14px 0 14px;
+    font: 700 clamp(26px, 3vw, 34px)/1.15 var(--display);
+  }
+  .feature p { margin: 0; color: #c3cfdf; }
+  .feature .num {
+    font: 700 72px/1 var(--display); color: transparent;
+    -webkit-text-stroke: 1px var(--line-strong);
+    display: block; margin-bottom: 6px;
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .shot {
+    padding: 0; border: 1px solid var(--line); background: #000; cursor: zoom-in;
+    position: relative; overflow: hidden;
+  }
+  .shot img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; transition: transform .35s, opacity .2s; opacity: .9; }
+  .shot:hover img { transform: scale(1.04); opacity: 1; }
+  .shot:hover { border-color: var(--cyan); }
+
+  dialog.lightbox {
+    padding: 0; border: 1px solid var(--line-strong); background: #000;
+    max-width: min(1400px, 94vw); width: 100%;
+  }
+  dialog.lightbox::backdrop { background: rgba(3, 6, 12, .9); }
+  dialog.lightbox img { width: 100%; height: auto; max-height: 86vh; object-fit: contain; }
+  dialog.lightbox button {
+    position: absolute; top: 10px; right: 10px;
+    width: 40px; height: 40px; border: 0; cursor: pointer;
+    background: rgba(7,13,24,.8); color: #fff; font-size: 22px; line-height: 1;
+  }
+
+  /* ---------- Closing CTA ---------- */
+  .closer { position: relative; text-align: center; border-top: 1px solid var(--line); }
+  .closer h2 { margin: 14px 0 28px; font: 700 clamp(30px, 4.2vw, 46px)/1.1 var(--display); }
+  .checks { list-style: none; padding: 0; margin: 0 auto 36px; max-width: 620px; text-align: left; display: grid; gap: 12px; }
+  .checks li {
+    display: grid; grid-template-columns: 26px 1fr; gap: 14px; align-items: start;
+    padding: 16px 20px; background: rgba(14, 26, 45, .85); border: 1px solid var(--line);
+  }
+  .checks svg { width: 22px; height: 22px; color: var(--gold); margin-top: 3px; }
+  .closer .sign { font-size: 19px; color: #c9d5e4; margin: 0 0 30px; }
+  .closer .cta-row { justify-content: center; }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--line); padding: 32px 0 40px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
+  footer p { margin: 0; font: 400 13px/1.5 var(--mono); color: var(--muted); }
+  .foot-links { display: flex; gap: 22px; }
+  .foot-links a { font: 500 13px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+  .foot-links a:hover { color: var(--cyan); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .feature { grid-template-columns: 1fr; }
+    .feature:nth-child(even) .frame { order: 0; }
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+    .hero::after {
+      background: linear-gradient(180deg, rgba(7,13,24,.7) 0%, rgba(7,13,24,.88) 55%, var(--bg) 100%);
+    }
+  }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .nav-brand span { display: none; }
+    .logo { gap: 14px; }
+    .cta-row .btn { flex: 1 1 100%; justify-content: center; }
+    .cta-row .btn-ghost { flex: 0 0 auto; }
+    .gallery { grid-template-columns: 1fr; }
+    .memo-top, .memo-fields, .memo-body { padding-inline: 18px; }
+    .memo-fields { grid-template-columns: 1fr; gap: 0; }
+    .memo-fields dd { margin-bottom: 8px; }
+    .video .play { width: 72px; height: 72px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Reusable isometric cube shapes for the logo -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="cube-gold" stroke="#0b1320" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M0 0 20-11.5 40 0 20 11.5Z" fill="#ffffff"/>
+      <path d="M0 0 20 11.5V34.5L0 23Z" fill="#d4d9e1"/>
+      <path d="M20 11.5 40 0V23L20 34.5Z" fill="#f2c230"/>
+    </g>
+    <g id="cube-white" stroke="#0b1320" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M0 0 20-11.5 40 0 20 11.5Z" fill="#ffffff"/>
+      <path d="M0 0 20 11.5V34.5L0 23Z" fill="#f2c230"/>
+      <path d="M20 11.5 40 0V23L20 34.5Z" fill="#e9ecf1"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="nav-brand" href="#top" aria-label="Astral Enterprises, back to top">
+      <svg viewBox="0 -12 40 47" aria-hidden="true"><use href="#cube-gold"/></svg>
+      <span><b>Astral</b> Enterprises</span>
+    </a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#trailer">Trailer</a>
+      <a href="#features">Features</a>
+      <a href="#gallery">Gallery</a>
+      <a href="https://discord.gg/Fbw9xXVx8M" target="_blank" rel="noopener">Discord</a>
+    </nav>
+    <a class="btn btn-primary" href="https://store.steampowered.com/app/3264630/Astral_Enterprises/" target="_blank" rel="noopener">Wishlist</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <span class="label">Cosmic Fin Studios &nbsp;//&nbsp; Coming 2027</span>
+        <div class="logo">
+          <h1><span class="w1">Astral</span> <span class="w2">Enterprises</span></h1>
+          <svg viewBox="56 4 68 112" aria-hidden="true">
+            <use href="#cube-white" x="60" y="20"/>
+            <use href="#cube-gold" x="80" y="31.5"/>
+            <use href="#cube-gold" x="60" y="43"/>
+            <use href="#cube-white" x="80" y="54.5"/>
+            <use href="#cube-white" x="60" y="66"/>
+            <use href="#cube-gold" x="80" y="77.5"/>
+          </svg>
+        </div>
+        <p class="tagline">Industrialise space. Maximise profit.</p>
+        <p class="lead">As CEO, build a ruthless corporate empire. Solve spatial factory puzzles, master complex supply chains and manipulate dynamic markets, all to satisfy your demanding Parent Company.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://store.steampowered.com/app/3264630/Astral_Enterprises/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 3 5 6.4 5c2 0 3.5 1.1 4.3 2.4h2.6C14.1 6.1 15.6 5 17.6 5 21 5 23 8.4 21.6 11.7 19.5 16.4 12 21 12 21Z"/></svg>
+            Wishlist on Steam
+          </a>
+          <a class="btn btn-outline" href="https://store.steampowered.com/app/3264630/Astral_Enterprises/" target="_blank" rel="noopener">Play the free demo</a>
+          <a class="btn btn-ghost" href="#trailer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            Watch trailer
+          </a>
+        </div>
+        <ul class="meta">
+          <li><b>Genre</b> Automation · Management</li>
+          <li><b>Release</b> 2027</li>
+          <li><b>Platforms</b> Windows · macOS · Linux</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trailer -->
+  <section id="trailer">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Transmission 01</span>
+        <h2>Official trailer</h2>
+      </div>
+      <div class="frame">
+        <button class="video" id="video" type="button" aria-label="Play the Astral Enterprises trailer">
+          <img src="images/factory-asteroid.jpg" alt="" loading="lazy">
+          <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span>
+          <span class="caption">Play trailer</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pitch, framed as a memo from the Parent Company -->
+  <section class="memo-section grid-bg">
+    <div class="wrap">
+      <article class="memo">
+        <div class="memo-top">
+          <span class="label">Internal memo</span>
+          <span class="stamp">Priority: Profit</span>
+        </div>
+        <dl class="memo-fields">
+          <dt>From</dt><dd>The Board, Parent Company</dd>
+          <dt>To</dt><dd>Incoming CEO</dd>
+          <dt>Subject</dt><dd>Your mandate</dd>
+        </dl>
+        <div class="memo-body">
+          <p>Astral Enterprises merges deep factory automation with ruthless corporate management. Your factories must fit into dynamic supply and demand markets, where every factory is a spatial puzzle, every market fluctuation is an opportunity, and every choice impacts the bottom line.</p>
+          <p><strong>Do you have what it takes to please the Board?</strong></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Corporate directives</span>
+        <h2>What's on the agenda</h2>
+      </div>
+      <div class="features">
+
+        <article class="feature">
+          <figure class="frame" style="margin:0">
+            <img src="images/factory-grass.jpg" alt="A densely packed factory built on a grid on a grassy planet" loading="lazy">
+          </figure>
+          <div>
+            <span class="num" aria-hidden="true">01</span>
+            <span class="label">Facilities</span>
+            <h3>Design your perfect factory</h3>
+            <p>Every factory sits on a constrained grid where components come in unique shapes and sizes. Plan around resource nodes, inconvenient debris and parts that need specific neighbours. Industrial design becomes a spatial puzzle.</p>
+          </div>
+        </article>
+
+        <article class="feature">
+          <figure class="frame" style="margin:0">
+            <img src="images/production-chain.jpg" alt="The production chain screen showing how components are made" loading="lazy">
+          </figure>
+          <div>
+            <span class="num" aria-hidden="true">02</span>
+            <span class="label">Logistics</span>
+            <h3>Master complex supply chains</h3>
+            <p>Transform raw asteroid ore into high-tech circuits. Every component has multiple production methods: a cheap process run by basic Operators, or an advanced one that produces more but demands expensive Specialists and a massive power grid.</p>
+          </div>
+        </article>
+
+        <article class="feature">
+          <figure class="frame" style="margin:0">
+            <img src="images/research.jpg" alt="The research and development tree" loading="lazy">
+          </figure>
+          <div>
+            <span class="num" aria-hidden="true">03</span>
+            <span class="label">Research &amp; Development</span>
+            <h3>Drive corporate innovation</h3>
+            <p>Funnel profits into R&amp;D to overhaul your production capabilities. Unlock hyper-efficient manufacturing methods, automate tedious logistical bottlenecks and aggressively optimise your margins.</p>
+          </div>
+        </article>
+
+        <article class="feature">
+          <figure class="frame" style="margin:0">
+            <img src="images/market.jpg" alt="The market screen with price charts and trade data" loading="lazy">
+          </figure>
+          <div>
+            <span class="num" aria-hidden="true">04</span>
+            <span class="label">Markets &amp; Workforce</span>
+            <h3>Dominate the economy</h3>
+            <p>Every sector houses a local population waiting to be mobilised. Supply citizens with refined consumer goods to grow manual labourers into highly educated specialists, then deploy them into advanced facilities to maximise industrial efficiency.</p>
+          </div>
+        </article>
+
+        <article class="feature">
+          <figure class="frame" style="margin:0">
+            <img src="images/deep-space.jpg" alt="A view of a sector in deep space" loading="lazy">
+          </figure>
+          <div>
+            <span class="num" aria-hidden="true">05</span>
+            <span class="label">Vanity projects</span>
+            <h3>Build your megaproject</h3>
+            <p>True success demands an audacious vanity project. Construct colossal megaprojects to boost the Parent Company's interstellar reputation, but manage the drain carefully: syphon a sector dry and you risk catastrophic local collapse.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Site survey</span>
+        <h2>Screenshots</h2>
+      </div>
+      <div class="gallery" id="gallery-grid">
+        <button class="shot" type="button" data-full="images/factory-asteroid.jpg" aria-label="Open screenshot: factory on an asteroid"><img src="images/factory-asteroid-thumb.jpg" alt="" loading="lazy" width="600" height="338"></button>
+        <button class="shot" type="button" data-full="images/factory-build.jpg" aria-label="Open screenshot: placing factory components"><img src="images/factory-build-thumb.jpg" alt="" loading="lazy" width="600" height="338"></button>
+        <button class="shot" type="button" data-full="images/factory-desert.jpg" aria-label="Open screenshot: factory on a desert world"><img src="images/factory-desert-thumb.jpg" alt="" loading="lazy" width="600" height="338"></button>
+        <button class="shot" type="button" data-full="images/factory-ice.jpg" aria-label="Open screenshot: factory on an icy world"><img src="images/factory-ice-thumb.jpg" alt="" loading="lazy" width="600" height="338"></button>
+        <button class="shot" type="button" data-full="images/sector-map.jpg" aria-label="Open screenshot: sector map"><img src="images/sector-map-thumb.jpg" alt="" loading="lazy" width="600" height="338"></button>
+        <button class="shot" type="button" data-full="images/factory-grass.jpg" aria-label="Open screenshot: factory on a grassy planet"><img src="images/factory-grass-thumb.jpg" alt="" loading="lazy" width="600" height="338"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing call to action -->
+  <section class="closer grid-bg">
+    <div class="wrap">
+      <span class="label">Candidate assessment</span>
+      <h2>Built for players who love to optimise</h2>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>You love the challenge of building a perfect, self-sustaining machine.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>You thrive on mastering complex economic systems and logistics.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span>You believe the solution to any problem is a better-designed factory.</span></li>
+      </ul>
+      <p class="sign">Wishlist today and build your legacy among the stars.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://store.steampowered.com/app/3264630/Astral_Enterprises/" target="_blank" rel="noopener">Wishlist on Steam</a>
+        <a class="btn btn-outline" href="https://discord.gg/Fbw9xXVx8M" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.3 5.3A16.6 16.6 0 0 0 15.2 4l-.5 1a15.4 15.4 0 0 0-5.4 0l-.5-1a16.6 16.6 0 0 0-4.1 1.3C2 9.2 1.3 13 1.6 16.7a16.8 16.8 0 0 0 5.1 2.6l1.1-1.8a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 11 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a16.7 16.7 0 0 0 5.1-2.6c.4-4.3-.7-8-3.1-11.4ZM8.7 14.5c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
+          Join the Discord
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; <span id="year">2026</span> Cosmic Fin Studios. All rights reserved.</p>
+    <nav class="foot-links" aria-label="Elsewhere">
+      <a href="https://store.steampowered.com/app/3264630/Astral_Enterprises/" target="_blank" rel="noopener">Steam</a>
+      <a href="https://youtu.be/nB_xWKHXm6g" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://discord.gg/Fbw9xXVx8M" target="_blank" rel="noopener">Discord</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Screenshot viewer">
+  <img alt="">
+  <button type="button" aria-label="Close" autofocus>&times;</button>
+</dialog>
+
+<script>
+  // Nav background once the page is scrolled
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Trailer: load YouTube only when clicked (faster page, no tracking until then)
+  const video = document.getElementById('video');
+  video.addEventListener('click', () => {
+    const iframe = document.createElement('iframe');
+    iframe.src = 'https://www.youtube-nocookie.com/embed/nB_xWKHXm6g?autoplay=1&rel=0';
+    iframe.title = 'Astral Enterprises trailer';
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    iframe.allowFullscreen = true;
+    video.replaceWith(Object.assign(document.createElement('div'), { className: 'video' }));
+    document.querySelector('#trailer .video').appendChild(iframe);
+  });
+
+  // Gallery + lightbox
+  const box = document.getElementById('lightbox');
+  const boxImg = box.querySelector('img');
+  document.querySelectorAll('.shot').forEach(btn => {
+    btn.addEventListener('click', () => {
+      boxImg.src = btn.dataset.full;
+      boxImg.alt = btn.getAttribute('aria-label').replace('Open screenshot: ', 'Screenshot: ');
+      box.showModal();
+    });
+  });
+  box.addEventListener('click', e => { if (e.target === box || e.target.tagName === 'BUTTON') box.close(); });
+</script>
+</body>
+</html>
