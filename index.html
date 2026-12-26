@@ -119,12 +119,12 @@
   }
   .hero::before {
     content: ""; position: absolute; inset: 0; z-index: -2;
-    background: url("images/hero-bg.jpg") center 40% / cover no-repeat;
+    background: url("images/hero-key-art.webp") 100% 50% / cover no-repeat;
   }
   .hero::after {
     content: ""; position: absolute; inset: 0; z-index: -1;
     background:
-      linear-gradient(90deg, rgba(7,13,24,.94) 0%, rgba(7,13,24,.78) 45%, rgba(7,13,24,.35) 100%),
+      linear-gradient(90deg, rgba(7,13,24,.86) 0%, rgba(7,13,24,.62) 42%, rgba(7,13,24,.05) 78%),
       linear-gradient(180deg, rgba(7,13,24,.2) 60%, var(--bg) 100%);
   }
   .hero-inner { max-width: 640px; }
@@ -277,8 +277,9 @@
     .feature { grid-template-columns: 1fr; }
     .feature:nth-child(even) .frame { order: 0; }
     .gallery { grid-template-columns: repeat(2, 1fr); }
+    .hero::before { background: url("images/hero-key-art-small.webp") center / cover no-repeat; }
     .hero::after {
-      background: linear-gradient(180deg, rgba(7,13,24,.7) 0%, rgba(7,13,24,.88) 55%, var(--bg) 100%);
+      background: linear-gradient(180deg, rgba(7,13,24,.5) 0%, rgba(7,13,24,.8) 45%, var(--bg) 100%);
     }
   }
   @media (max-width: 520px) {
