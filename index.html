@@ -10,11 +10,15 @@
 <meta property="og:site_name" content="Cosmic Fin Studios">
 <meta property="og:title" content="Astral Enterprises">
 <meta property="og:description" content="Industrialise space, maximise profit. Factory automation meets ruthless corporate management. Coming 2027 — wishlist on Steam.">
-<meta property="og:image" content="https://www.cosmicfinstudios.com/images/capsule.jpg">
+<meta property="og:image" content="https://www.cosmicfinstudios.com/images/capsule.jpg?v=2">
+<meta property="og:image:width" content="1232">
+<meta property="og:image:height" content="706">
+<meta property="og:image:alt" content="Astral Enterprises key art: a factory grid on an alien world, with the game logo">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#070d18">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -12 40 47'%3E%3Cpath d='M0 0 20-11.5 40 0 20 11.5Z' fill='%23fff'/%3E%3Cpath d='M0 0 20 11.5V34.5L0 23Z' fill='%23d4d9e1'/%3E%3Cpath d='M20 11.5 40 0V23L20 34.5Z' fill='%23f2c230'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -98,7 +102,7 @@
   .nav.scrolled { background: rgba(7, 13, 24, 0.86); backdrop-filter: blur(10px); border-color: var(--line); }
   .nav .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
   .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
-  .nav-brand svg { width: 22px; height: auto; }
+  .nav-brand img { width: 34px; height: 34px; }
   .nav-brand span { font: 600 15px/1 var(--display); letter-spacing: 0.14em; text-transform: uppercase; }
   .nav-brand b { color: var(--gold); font-weight: 600; }
   .nav-links { display: flex; gap: 26px; }
@@ -124,19 +128,8 @@
       linear-gradient(180deg, rgba(7,13,24,.2) 60%, var(--bg) 100%);
   }
   .hero-inner { max-width: 640px; }
-  .logo { display: flex; align-items: center; gap: 22px; margin: 22px 0 26px; }
-  .logo h1 { margin: 0; line-height: 1; text-transform: uppercase; }
-  .logo .w1 {
-    display: block; color: var(--gold);
-    font: 500 clamp(30px, 5.4vw, 52px)/1 var(--display);
-    letter-spacing: 0.32em; margin-bottom: 6px;
-  }
-  .logo .w2 {
-    display: block;
-    font: 700 clamp(30px, 5.8vw, 60px)/1 var(--display);
-    letter-spacing: 0.02em;
-  }
-  .logo svg { width: clamp(56px, 8vw, 84px); height: auto; flex: none; }
+  .logo { margin: 22px 0 26px; line-height: 0; }
+  .logo img { width: min(100%, 600px); height: auto; }
   .tagline {
     font: 600 clamp(20px, 2.4vw, 26px)/1.3 var(--display);
     letter-spacing: 0.02em; margin: 0 0 14px;
@@ -291,7 +284,6 @@
   @media (max-width: 520px) {
     body { font-size: 16px; }
     .nav-brand span { display: none; }
-    .logo { gap: 14px; }
     .cta-row .btn { flex: 1 1 100%; justify-content: center; }
     .cta-row .btn-ghost { flex: 0 0 auto; }
     .gallery { grid-template-columns: 1fr; }
@@ -308,26 +300,10 @@
 </head>
 <body>
 
-<!-- Reusable isometric cube shapes for the logo -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <g id="cube-gold" stroke="#0b1320" stroke-width="1.6" stroke-linejoin="round">
-      <path d="M0 0 20-11.5 40 0 20 11.5Z" fill="#ffffff"/>
-      <path d="M0 0 20 11.5V34.5L0 23Z" fill="#d4d9e1"/>
-      <path d="M20 11.5 40 0V23L20 34.5Z" fill="#f2c230"/>
-    </g>
-    <g id="cube-white" stroke="#0b1320" stroke-width="1.6" stroke-linejoin="round">
-      <path d="M0 0 20-11.5 40 0 20 11.5Z" fill="#ffffff"/>
-      <path d="M0 0 20 11.5V34.5L0 23Z" fill="#f2c230"/>
-      <path d="M20 11.5 40 0V23L20 34.5Z" fill="#e9ecf1"/>
-    </g>
-  </defs>
-</svg>
-
 <header class="nav" id="nav">
   <div class="wrap">
     <a class="nav-brand" href="#top" aria-label="Astral Enterprises, back to top">
-      <svg viewBox="0 -12 40 47" aria-hidden="true"><use href="#cube-gold"/></svg>
+      <img src="images/icon.png" alt="" width="34" height="34">
       <span><b>Astral</b> Enterprises</span>
     </a>
     <nav class="nav-links" aria-label="Sections">
@@ -347,17 +323,7 @@
     <div class="wrap">
       <div class="hero-inner">
         <span class="label">Cosmic Fin Studios &nbsp;//&nbsp; Coming 2027</span>
-        <div class="logo">
-          <h1><span class="w1">Astral</span> <span class="w2">Enterprises</span></h1>
-          <svg viewBox="56 4 68 112" aria-hidden="true">
-            <use href="#cube-white" x="60" y="20"/>
-            <use href="#cube-gold" x="80" y="31.5"/>
-            <use href="#cube-gold" x="60" y="43"/>
-            <use href="#cube-white" x="80" y="54.5"/>
-            <use href="#cube-white" x="60" y="66"/>
-            <use href="#cube-gold" x="80" y="77.5"/>
-          </svg>
-        </div>
+        <h1 class="logo"><img src="images/logo.webp" alt="Astral Enterprises" width="1280" height="494"></h1>
         <p class="tagline">Industrialise space. Maximise profit.</p>
         <p class="lead">As CEO, build a ruthless corporate empire. Solve spatial factory puzzles, master complex supply chains and manipulate dynamic markets, all to satisfy your demanding Parent Company.</p>
         <div class="cta-row">
